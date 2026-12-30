@@ -55,7 +55,7 @@ footer{position:fixed;bottom:12px;color:#8f9dc9;font-size:10px;letter-spacing:.1
 </section>
 </main>
 <footer>СДЕЛАНО С ТЕПЛОМ · 2027</footer>
-<audio id="song" preload="auto" src="jingle_bell_rock.mp3"></audio>
+<audio id="song" preload="auto" src="Bobby%20Helms%20-%20Jingle%20Bell%20Rock%20(hitmos.fm).mp3"></audio>
 <script>
 const target=new Date(2027,0,1,0,0,0,0).getTime(),song=document.getElementById('song'),hint=document.getElementById('hint'),btn=document.getElementById('enable');let unlocked=false,done=false;
 btn.onclick=async()=>{try{song.muted=true;await song.play();song.pause();song.currentTime=0;song.muted=false;unlocked=true;btn.textContent='✓ Музыка разрешена';hint.textContent='Песня запустится после окончания отсчёта'}catch(e){hint.textContent='Не удалось разрешить звук. Попробуй ещё раз'}};
