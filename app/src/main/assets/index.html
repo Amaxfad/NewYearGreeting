@@ -3,54 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07152d">
-<title>С Новым годом!</title>
+<meta name="theme-color" content="#090d25">
+<title>Новогоднее чудо</title>
 <style>
-:root{--gold:#ffe6a3;--white:#fff9ec}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--white)}
-body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#244b78 0,#102849 42%,#07152d 78%);display:grid;place-items:center}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.glow{position:fixed;width:75vw;height:75vw;max-width:650px;max-height:650px;border-radius:50%;background:#e3ae5230;filter:blur(75px);top:10%;left:50%;transform:translateX(-50%)}
-.card{position:relative;width:min(90vw,560px);padding:clamp(28px,7vw,54px) 25px;text-align:center;border:1px solid #f5d99a88;border-radius:28px;background:linear-gradient(145deg,#ffffff17,#ffffff08);box-shadow:0 25px 90px #0008,inset 0 1px #ffffff30;backdrop-filter:blur(12px);animation:appear 1.2s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
-.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#f6d58e}
-h1{font-size:clamp(42px,10vw,68px);line-height:1.02;margin:17px 0 12px;color:#fff0c6;text-shadow:0 3px 30px #f5bd5a66}
-.year{font:500 19px Arial,sans-serif;letter-spacing:9px;color:#f4cf83;margin:0 0 25px}
-p{font-size:clamp(17px,4.2vw,21px);line-height:1.55;margin:0 auto;max-width:430px;color:#f7f2e9}
-.divider{display:flex;align-items:center;gap:13px;justify-content:center;margin:25px auto;color:#f4d18a}
-.divider:before,.divider:after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,#f4d18a)}
-.divider:after{transform:rotate(180deg)}
-.wish{font-size:15px;color:#e9d8b6;letter-spacing:.3px}
-button{margin-top:29px;border:1px solid #f9dfa4;background:linear-gradient(135deg,#f7d991,#c58b3f);color:#2b1b0b;border-radius:30px;padding:13px 23px;font:700 13px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 8px 25px #0004;cursor:pointer}
-button:active{transform:scale(.97)}
-.footer{position:fixed;bottom:16px;left:0;right:0;text-align:center;font:10px Arial,sans-serif;letter-spacing:2px;color:#d7c5a080}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,sans-serif;color:#fff}
+body{min-height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#263b72,#111b42 48%,#070b1d)}
+body:before{content:"";position:fixed;inset:-35%;background:radial-gradient(ellipse at 25% 35%,#557bd855,transparent 34%),radial-gradient(ellipse at 75% 65%,#8d4dbb44,transparent 32%);filter:blur(35px);animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(5%,-3%) rotate(8deg) scale(1.12)}}
+.snow{position:fixed;top:-20px;z-index:0;color:white;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(360deg)}}
+main{position:relative;z-index:1;width:min(92vw,650px);padding:24px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.25em;color:#bdcbff;text-transform:uppercase}
+h1{font-size:clamp(38px,10vw,72px);line-height:1.04;margin:18px 0;color:#fff;text-shadow:0 5px 35px #8aa8ff55}
+.sub{font-size:clamp(15px,4vw,19px);line-height:1.55;color:#dce4ff;max-width:530px;margin:12px auto}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:26px auto;max-width:520px}
+.unit{padding:16px 3px;border:1px solid #ffffff24;background:#ffffff0d;border-radius:16px;backdrop-filter:blur(12px)}
+.num{font-size:clamp(26px,7vw,42px);font-weight:800;font-variant-numeric:tabular-nums}
+.cap{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b9c9ff}
+button{border:1px solid #ffffff55;background:#ffffff16;color:white;border-radius:99px;padding:12px 18px;font:600 13px system-ui}
+#hint{font-size:11px;color:#b9c9ff;margin:8px}
+.greeting{display:none}body.done .countdown{display:none}body.done .greeting{display:block;animation:show 1s ease both}
+@keyframes show{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+body.done h1{color:#ffe7a3}
+footer{position:fixed;bottom:12px;color:#8f9dc9;font-size:10px;letter-spacing:.1em;z-index:1}
+@media(max-width:360px){.clock{gap:5px}.unit{padding:12px 1px}.cap{font-size:8px}}
 </style>
 </head>
 <body>
-<div class="glow"></div><canvas id="sky"></canvas>
-<div class="card">
-  <div class="eyebrow">Время чудес и новых надежд</div>
-  <h1>С Новым<br>годом!</h1>
-  <div class="year">2 0 2 7</div>
-  <p>Пусть наступающий год принесёт много счастливых моментов, искренних улыбок и смелых мечтаний.</p>
-  <div class="divider">✧ ❄ ✧</div>
-  <p class="wish">Желаю тепла в доме, мира в душе, верных людей рядом и чтобы всё самое хорошее обязательно сбылось!</p>
-  <button id="celebrate">ЗАПУСТИТЬ ВОЛШЕБСТВО ✨</button>
+<main>
+<div class="eyebrow">Волшебство уже близко</div>
+<button id="enable">♫ Разрешить музыку в полночь</button>
+<div id="hint">Нажми один раз, чтобы разрешить автоматический запуск песни</div>
+<section class="countdown">
+<h1>До Нового года</h1>
+<p class="sub">Осталось совсем немного. Пусть последние секунды этого года будут особенными.</p>
+<div class="clock">
+<div class="unit"><div class="num" id="d">000</div><div class="cap">дней</div></div>
+<div class="unit"><div class="num" id="h">00</div><div class="cap">часов</div></div>
+<div class="unit"><div class="num" id="m">00</div><div class="cap">минут</div></div>
+<div class="unit"><div class="num" id="s">00</div><div class="cap">секунд</div></div>
 </div>
-<div class="footer">С ТЕПЛОМ И САМЫМИ ДОБРЫМИ ПОЖЕЛАНИЯМИ</div>
+</section>
+<section class="greeting">
+<h1>С Новым 2027 годом!</h1>
+<p class="sub">Пусть этот год принесёт море счастливых моментов, исполнения желаний, верных друзей и поводов улыбаться. Пусть всё самое лучшее только начинается!</p>
+<p class="sub">Пусть каждый день будет наполнен теплом, радостью и маленькими чудесами. Желаю, чтобы рядом всегда были люди, с которыми можно смеяться до слёз, делиться мечтами и чувствовать себя по-настоящему счастливым.</p>
+<p class="sub">Пусть всё, что не получилось в прошлом году, обязательно получится в этом. Пусть трудности делают нас сильнее, мечты становятся целями, а цели превращаются в прекрасные воспоминания. Не бойся пробовать новое, идти вперёд и верить в себя.</p>
+<p class="sub">Желаю крепкого здоровья, душевного спокойствия, любви, удачи и побольше приятных сюрпризов. Пусть дома всегда будет уютно, на сердце спокойно, а впереди ждёт множество удивительных событий.</p>
+<p class="sub">Спасибо уходящему году за уроки, встречи и воспоминания. А новому году мы говорим: добро пожаловать! Пусть он станет одним из самых ярких, добрых и счастливых в нашей жизни.</p>
+<div class="eyebrow">За новые мечты, смелые планы и большие чудеса ✨</div>
+</section>
+</main>
+<footer>СДЕЛАНО С ТЕПЛОМ · 2027</footer>
+<audio id="song" preload="auto" src="jingle_bell_rock.mp3"></audio>
 <script>
-const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,flakes=[],fireworks=[];
-function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;flakes=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+0.5,s:Math.random()*0.8+0.25,a:Math.random()*6.28}))}
-function draw(){
- x.clearRect(0,0,w,h);
- for(const f of flakes){f.y+=f.s*devicePixelRatio;f.x+=Math.sin(f.a+=.008)*.25*devicePixelRatio;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}x.beginPath();x.arc(f.x,f.y,f.r*devicePixelRatio,0,Math.PI*2);x.fillStyle='rgba(255,239,200,.75)';x.fill()}
- fireworks=fireworks.filter(p=>p.life>0);
- for(const p of fireworks){p.x+=p.vx*devicePixelRatio;p.y+=p.vy*devicePixelRatio;p.vy+=.035*devicePixelRatio;p.life--;x.globalAlpha=Math.max(0,p.life/p.maxLife);x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,p.size*devicePixelRatio,0,Math.PI*2);x.fill()}
- x.globalAlpha=1;requestAnimationFrame(draw)
-}
-function burst(){for(let wave=0;wave<4;wave++){setTimeout(()=>{const px=innerWidth*(.18+Math.random()*.64)*devicePixelRatio,py=innerHeight*(.18+Math.random()*.42)*devicePixelRatio,hue=38+Math.random()*28;for(let i=0;i<65;i++){const angle=Math.PI*2*i/65+Math.random()*.12,speed=1.4+Math.random()*3.5,life=55+Math.random()*30;fireworks.push({x:px,y:py,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life,maxLife:life,size:1.2+Math.random()*2.2,color:`hsl(${hue},100%,${65+Math.random()*25}%)`})}},wave*280)}}
-resize();addEventListener('resize',resize);draw();
-document.getElementById('celebrate').addEventListener('click',burst);
+const target=new Date(2027,0,1,0,0,0,0).getTime(),song=document.getElementById('song'),hint=document.getElementById('hint'),btn=document.getElementById('enable');let unlocked=false,done=false;
+btn.onclick=async()=>{try{song.muted=true;await song.play();song.pause();song.currentTime=0;song.muted=false;unlocked=true;btn.textContent='✓ Музыка разрешена';hint.textContent='Песня запустится после окончания отсчёта'}catch(e){hint.textContent='Не удалось разрешить звук. Попробуй ещё раз'}};
+function celebrate(){if(done)return;done=true;document.body.classList.add('done');hint.textContent='С Новым годом!';song.currentTime=0;song.play().catch(()=>{hint.textContent='Нажми кнопку музыки, чтобы включить песню'});fireworks()}
+function tick(){let left=target-Date.now();if(left<=0){celebrate();return}let v=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(i===0?3:2,'0'))}tick();setInterval(tick,200);
+for(let i=0;i<48;i++){let f=document.createElement('span');f.className='snow';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(9+Math.random()*18)+'s';f.style.animationDelay=(-Math.random()*24)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');document.body.appendChild(f)}
+const c=document.createElement('canvas'),ctx=c.getContext('2d');document.body.appendChild(c);let parts=[];function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.style.width='100%';c.style.height='100%';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();onresize=size;
+function burst(){let x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55,hue=Math.random()*360;for(let i=0;i<65;i++){let a=i/65*Math.PI*2,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,h:hue})}}
+function fireworks(){let n=0,t=setInterval(()=>{burst();if(++n>20)clearInterval(t)},450)}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life-->0);for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.02;ctx.globalAlpha=p.life/70;ctx.fillStyle='hsl('+p.h+',100%,70%)';ctx.fillRect(p.x,p.y,3,3)}ctx.globalAlpha=1;requestAnimationFrame(draw)}draw();
 </script>
 </body></html>
